@@ -16,7 +16,7 @@ const Initialization = {
 
   _initSheet(sheet, props) {
     const sheetId = sheet.getSheetId();
-    const key     = `lastRow_${sheetId}`;
+    const key = `lastRow_${sheetId}`;
 
     // ── Critical fix: always add status columns FIRST ──────────────────────
     // ensureStatusColumns() adds new columns to the sheet which changes
@@ -38,17 +38,16 @@ const Initialization = {
   },
 
   /**
-   * Ensures API_Synced and Slack_Sent columns exist in row 1.
+   * Ensures API_Synced, Slack_Sent, and WA_Sent columns exist in row 1.
    * Rebuilds the column position cache every time to guarantee accuracy.
    * Does NOT use a fast-path cache skip — stale cache was causing silent failures.
    */
   ensureStatusColumns(sheet) {
-    const sheetId  = sheet.getSheetId();
+    const sheetId = sheet.getSheetId();
     const cacheKey = `colIndex_${sheetId}`;
-    const props    = PropertiesService.getScriptProperties();
+    const props = PropertiesService.getScriptProperties();
 
     // Always re-read headers — never trust cache alone for column positions.
-    // The cache is only used by getStatusCols() for read speed after this confirms.
     let lastCol = sheet.getLastColumn();
 
     // Sheet is completely empty — nothing to do yet
@@ -61,8 +60,9 @@ const Initialization = {
 
     const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
 
-    let apiCol   = headers.indexOf(CONFIG.COL_API)   + 1; // 0 if not found → falsy
-    let slackCol = headers.indexOf(CONFIG.COL_SLACK)  + 1;
+    let apiCol = headers.indexOf(CONFIG.COL_API) + 1; // 0 if not found → falsy
+    let slackCol = headers.indexOf(CONFIG.COL_SLACK) + 1;
+    let waCol = headers.indexOf(CONFIG.COL_WHATSAPP) + 1; // ← NEW
 
     // Add missing columns at the end
     if (!apiCol) {
@@ -83,33 +83,45 @@ const Initialization = {
       });
     }
 
-    // Style both header cells
-    sheet.getRange(1, apiCol, 1, 2)
+    // ← NEW: add WA_Sent column if missing
+    if (!waCol) {
+      lastCol++;
+      waCol = lastCol;
+      sheet.getRange(1, waCol).setValue(CONFIG.COL_WHATSAPP);
+      AppLogger.info("Initialization.ensureStatusColumns", `Added ${CONFIG.COL_WHATSAPP} column`, {
+        sheet: sheet.getName(), col: waCol
+      });
+    }
+
+    // Style all three header cells in one range call
+    // apiCol is always the first status column; waCol is always last.
+    // They are written consecutively so a single range covers all three.
+    sheet.getRange(1, apiCol, 1, 3)          // ← was (1, apiCol, 1, 2)
       .setBackground("#1a73e8")
       .setFontColor("#ffffff")
       .setFontWeight("bold");
 
     // Always write cache — guarantees getStatusCols() gets valid positions
-    props.setProperty(cacheKey, JSON.stringify({ apiCol, slackCol }));
+    props.setProperty(cacheKey, JSON.stringify({ apiCol, slackCol, waCol })); // ← waCol added
 
     AppLogger.info("Initialization.ensureStatusColumns", "Status columns confirmed", {
-      sheet: sheet.getName(), apiCol, slackCol
+      sheet: sheet.getName(), apiCol, slackCol, waCol               // ← waCol added
     });
   },
 
   /**
-   * Returns { apiCol, slackCol } for a sheet.
+   * Returns { apiCol, slackCol, waCol } for a sheet.
    * Calls ensureStatusColumns if cache is missing — never returns empty object.
    */
   getStatusCols(sheet) {
-    const props    = PropertiesService.getScriptProperties();
+    const props = PropertiesService.getScriptProperties();
     const cacheKey = `colIndex_${sheet.getSheetId()}`;
-    const cached   = props.getProperty(cacheKey);
+    const cached = props.getProperty(cacheKey);
 
     if (cached) {
       const parsed = JSON.parse(cached);
       // Validate cache has real column numbers — not zeroes or undefined
-      if (parsed.apiCol && parsed.slackCol) return parsed;
+      if (parsed.apiCol && parsed.slackCol && parsed.waCol) return parsed; // ← waCol added
     }
 
     // Cache missing or invalid — rebuild it
@@ -124,7 +136,7 @@ const Initialization = {
       AppLogger.error("Initialization.getStatusCols", "Could not resolve status columns — sheet may be empty", {
         sheet: sheet.getName()
       });
-      return { apiCol: null, slackCol: null };
+      return { apiCol: null, slackCol: null, waCol: null }; // ← waCol added
     }
 
     return JSON.parse(rebuilt);

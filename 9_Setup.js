@@ -48,12 +48,13 @@ const Setup = {
         triggerReport,
         "",
         "Sheets initialized:",
-        `  • Status columns (${CONFIG.COL_API}, ${CONFIG.COL_SLACK}) added to all tabs`,
+        `  • Status columns (${CONFIG.COL_API}, ${CONFIG.COL_SLACK}, ${CONFIG.COL_WHATSAPP}) added to all tabs`, // ← COL_WHATSAPP added
         `  • MasterLog and Error_Log created on first lead`,
         "",
         "Config validated:",
-        `  ✓ API_URL       — ${CONFIG.API_URL.slice(0, 50)}`,
-        `  ✓ SLACK_WEBHOOK — ${CONFIG.SLACK_WEBHOOK.slice(0, 50)}`,
+        `  ✓ INTERAKT_API_URL      — ${CONFIG.INTERAKT_API_URL.slice(0, 50)}`,
+        `  ✓ INTERAKT_WHATSAPP_URL — ${CONFIG.INTERAKT_WHATSAPP_URL.slice(0, 50)}`,  // ← NEW
+        `  ✓ SLACK_WEBHOOK         — ${CONFIG.SLACK_WEBHOOK.slice(0, 50)}`,
       ].join("\n");
 
       AppLogger.info("Setup.run", "Setup completed successfully");
@@ -101,8 +102,11 @@ const Setup = {
     const isPlaceholder = (val) =>
       !val || PLACEHOLDERS.some(p => val.includes(p));
 
-    if (isPlaceholder(CONFIG.API_URL)) {
-      errors.push(`API_URL is still a placeholder: "${CONFIG.API_URL}"`);
+    if (isPlaceholder(CONFIG.INTERAKT_API_URL)) {
+      errors.push(`INTERAKT_API_URL is still a placeholder: "${CONFIG.INTERAKT_API_URL}"`);
+    }
+    if (isPlaceholder(CONFIG.INTERAKT_WHATSAPP_URL)) {                                        // ← NEW
+      errors.push(`INTERAKT_WHATSAPP_URL is still a placeholder: "${CONFIG.INTERAKT_WHATSAPP_URL}"`);
     }
     if (isPlaceholder(CONFIG.SLACK_WEBHOOK)) {
       errors.push(`SLACK_WEBHOOK is still a placeholder: "${CONFIG.SLACK_WEBHOOK}"`);

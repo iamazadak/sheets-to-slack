@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta-to-Interakt Lead Pipeline - Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+            --content-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --code-bg: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 40px auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 40px;
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            background: var(--content-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--primary-color);
+        }
+
+        .sidebar .section-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .content {
+            flex: 1;
+            background: var(--content-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            min-width: 0;
+            /* Prevents overflow */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: #0f172a;
+            margin-top: 2em;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        p,
+        li {
+            font-size: 1.05rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #c53030;
+        }
+
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            margin: 40px 0;
+        }
+
+        .mermaid {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+
+        .doc-divider {
+            border-top: 4px dashed var(--border-color);
+            margin: 80px 0;
+        }
+
+        .doc-label {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: static;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <nav class="sidebar">
+            <h3>Contents</h3>
+
+            <div class="section-title">General Documentation</div>
+            <ul>
+                <li><a href="#main-overview">🚀 Overview</a></li>
+                <li><a href="#project-structure">📂 Project Structure</a></li>
+                <li><a href="#setup-instructions">🛠️ Setup</a></li>
+                <li><a href="#monitoring-maintenance">📊 Monitoring</a></li>
+            </ul>
+
+            <div class="section-title">Layman's Guide</div>
+            <ul>
+                <li><a href="#layman-overview">🌟 Overview</a></li>
+                <li><a href="#layman-how-it-works">🛠️ How It Works</a></li>
+                <li><a href="#layman-journey">⏱️ Lead Journey</a></li>
+                <li><a href="#layman-roadmap">📋 Roadmap</a></li>
+                <li><a href="#layman-benefits">🚀 Benefits</a></li>
+            </ul>
+
+            <div class="section-title">Engineering Guide</div>
+            <ul>
+                <li><a href="#engineer-architecture">🏗️ Architecture</a></li>
+                <li><a href="#engineer-flow">🔄 Logic Flow</a></li>
+                <li><a href="#engineer-sequence">🕒 Sequence Diagram</a></li>
+                <li><a href="#engineer-wbs">🛠️ Work Breakdown</a></li>
+                <li><a href="#engineer-features">🛡️ Key Features</a></li>
+                <li><a href="#error-codes">🚨 Error Codes</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+
+            <!-- README.md Content -->
+            <div class="doc-label">README</div>
+            <h1 id="meta-to-interakt-lead-automation">Meta-to-Interakt Lead Automation</h1>
+            <p>An enterprise-grade automation pipeline that synchronizes Meta (Facebook/Instagram) Lead Ads data with
+                Interakt CRM, sends automated WhatsApp template messages, and provides real-time Slack notifications.
+            </p>
+
+            <h2 id="main-overview">🚀 Overview</h2>
+            <p>This project automates the journey of a lead from the moment they submit a form on social media to being
+                recorded in Interakt CRM, receiving a WhatsApp welcome message, and alerting the sales team. It uses
+                <strong>Google Apps Script (GAS)</strong> as a middleware orchestrator to process Google Sheets data and
+                make direct API calls to Interakt and Slack.
+            </p>
+
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Real-time Sync</strong>: Uses <code>onChange</code> triggers to process leads seconds after
+                    they enter the spreadsheet.</li>
+                <li><strong>Fail-safe Daemon</strong>: A time-based fallback trigger ensures no leads are missed during
+                    Google service outages or lock contention.</li>
+                <li><strong>WhatsApp Integration</strong>: Sends customized WhatsApp template messages directly via
+                    Interakt API.</li>
+                <li><strong>Reliability Engine</strong>:
+                    <ul>
+                        <li><strong>Exponential Backoff</strong>: Automatically retries failed API, WhatsApp, or Slack
+                            calls.</li>
+                        <li><strong>Dead Letter Queue (DLQ)</strong>: Persists failed rows for automated re-processing.
+                        </li>
+                        <li><strong>Manual Recovery</strong>: Tools like <code>manualSweepBlanks</code> and
+                            <code>manualRetryFailedRows</code> for precise human intervention.
+                        </li>
+                    </ul>
+                </li>
+                <li><strong>Audit Trail</strong>: Dedicated "Master Log" and "Error Log" sheets for monitoring system
+                    health with parsed, human-readable API errors.</li>
+                <li><strong>Slack Block Kit</strong>: Rich, formatted notifications including campaign details and lead
+                    metadata.</li>
+            </ul>
+
+            <hr>
+
+            <h2 id="project-structure">📂 Project Structure</h2>
+
+            <h3>Google Apps Script (.js)</h3>
+            <ul>
+                <li><code>1_Config.js</code>: Central configuration for API endpoints, API keys, Slack webhooks, and
+                    retry settings.</li>
+                <li><code>2_Logger.js</code>: Structured logging (Stackdriver + Spreadsheet audit trail).</li>
+                <li><code>3_Initialization.js</code>: Sheet bootstrapping and status column management.</li>
+                <li><code>4_Processing.js</code>: Header-aware new-row detection logic.</li>
+                <li><code>5_LeadProcessor.js</code>: Core execution engine with retry logic and DLQ management.</li>
+                <li><code>6_API.js</code>: Data mapping and transmission to Interakt CRM.</li>
+                <li><code>7_Slack.js</code>: Formats and sends Slack Block Kit notifications.</li>
+                <li><code>8_Trigger.js</code>: Orchestrates event-driven and time-driven execution with race-condition
+                    protection.</li>
+                <li><code>9_Setup.js</code>: Idempotent one-time setup utility.</li>
+                <li><code>10_Code.js</code>: Entry points for triggers and manual operations.</li>
+                <li><code>11_Testrun.js</code>: Manual test runner scripts.</li>
+                <li><code>12_Whatsapp_API.js</code>: WhatsApp message sending via Interakt API.</li>
+                <li><code>13_Message_Template.js</code>: Defines and formats WhatsApp message templates.</li>
+            </ul>
+            <p><em>(Note: Legacy Python backend <code>11_FlaskAPI.py</code> is no longer required as GAS calls Interakt
+                    directly.)</em></p>
+
+            <hr>
+
+            <h2 id="setup-instructions">🛠️ Setup Instructions</h2>
+
+            <h3>Google Sheets &amp; Apps Script</h3>
+            <ol>
+                <li>Open your Google Sheet.</li>
+                <li>Go to <strong>Extensions &gt; Apps Script</strong>.</li>
+                <li>Push or upload all <code>.js</code> files into the editor.</li>
+                <li>Update <code>1_Config.js</code> with your:
+                    <ul>
+                        <li><code>INTERAKT_API_KEY</code></li>
+                        <li><code>INTERAKT_API_URL</code> and <code>INTERAKT_WHATSAPP_URL</code></li>
+                        <li><code>SLACK_WEBHOOK</code></li>
+                    </ul>
+                </li>
+                <li>Run the <code>setupTriggersAndInitialize()</code> function in <code>10_Code.js</code>. This will:
+                    <ul>
+                        <li>Validate your configuration.</li>
+                        <li>Install the necessary <code>onChange</code> and <code>onTimeBased</code> triggers.</li>
+                        <li>Initialize all existing tabs with status columns.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <hr>
+
+            <h2 id="monitoring-maintenance">📊 Monitoring &amp; Maintenance</h2>
+
+            <ul>
+                <li><strong>Status Columns</strong>: Every row in the Google Sheet will have an <code>API_Synced</code>,
+                    <code>Slack_Sent</code>, and <code>WA_Sent</code> status.
+                </li>
+                <li><strong>Master Log</strong>: Check the <code>MasterLog</code> sheet for a history of all processed
+                    leads.</li>
+                <li><strong>Error Log</strong>: Check the <code>Error_Log</code> sheet for detailed stack traces and
+                    clean, human-readable Interakt API errors (e.g., "Media Url is missing").</li>
+                <li><strong>DLQ</strong>: If a lead fails multiple times, it is stored in the script's internal storage
+                    (<code>PropertiesService</code>) and retried automatically every few minutes.</li>
+            </ul>
+
+            <h3>Manual Overrides (<code>10_Code.js</code>)</h3>
+            <ul>
+                <li><strong><code>manualSweepBlanks()</code></strong>: Safely scans the entire sheet to process rows
+                    that were skipped due to human insertion or Sheet quota limits.</li>
+                <li><strong><code>manualRetryFailedRows()</code></strong>: Bypasses the DLQ to retry specific failed
+                    components (API/Slack/WA) directly from the spreadsheet while strictly respecting the API dependency
+                    chain.</li>
+                <li><strong><code>manualResetSheet()</code></strong>: Prompts you to reset the internal tracker to a
+                    specific target row index.</li>
+                <li><strong><code>runDiagnostics()</code></strong>: Prints a comprehensive health report of the system.
+                </li>
+            </ul>
+
+            <div class="doc-divider"></div>
+
+            <!-- layman_guide.md Content -->
+            <div class="doc-label">Layman's Guide</div>
+            <h1 id="layman-overview">Meta-to-Interakt Lead Automation: Layman's Guide</h1>
+
+            <p>This document explains how our lead management system works in simple terms. It's designed to ensure no
+                potential customer (lead) is ever missed, that our team is notified instantly, and that the lead
+                receives an immediate WhatsApp response.</p>
+
+            <h2>🌟 Overview</h2>
+            <p>When a potential customer fills out a form on Facebook or Instagram, their information is sent to our
+                Google Spreadsheet. Our system then automatically "wakes up," picks up that information, saves it to our
+                Interakt CRM, sends a WhatsApp message to the customer, and sends an alert to our team on Slack.</p>
+
+            <hr>
+
+            <h2 id="layman-how-it-works">🛠️ How It Works (The Flow)</h2>
+
+            <h3>1. Simple Flowchart</h3>
+            <div class="mermaid">
+                graph TD
+                A[Customer fills Meta Lead Form] --> B[Lead data enters Google Sheet]
+                B --> C{System detects new row}
+                C --> D[Send info to Interakt CRM]
+                C --> E[Send Alert to Slack Channel]
+                C --> I[Send WhatsApp Message via Interakt]
+                D --> F[Update Sheet: Sync OK]
+                E --> G[Update Sheet: Slack Sent]
+                I --> J[Update Sheet: WA Sent]
+                F --> H[Lead is Ready for Sales Team]
+                G --> H
+                J --> H
+            </div>
+
+            <h3>2. System Diagram (Our Tools)</h3>
+            <div class="mermaid">
+                graph LR
+                subgraph "Social Media"
+                Meta[Facebook / Instagram Ads]
+                end
+
+                subgraph "Tracking & Storage"
+                Sheet[Google Spreadsheet]
+                Database[Interakt CRM]
+                end
+
+                subgraph "Communication"
+                Slack[Slack Notifications]
+                WA[WhatsApp to Lead]
+                end
+
+                Meta -- "New Lead" --> Sheet
+                Sheet -- "Automated Sync" --> Database
+                Sheet -- "Instant Alert" --> Slack
+                Sheet -- "Welcome Message" --> WA
+            </div>
+
+            <hr>
+
+            <h2 id="layman-journey">⏱️ The Lead Journey (Sequence)</h2>
+            <p>This shows the step-by-step timeline from when a customer clicks to when we see it.</p>
+
+            <div class="mermaid">
+                sequenceDiagram
+                participant C as Customer
+                participant M as Meta (Facebook)
+                participant S as Google Sheet
+                participant A as Automation System
+                participant T as Sales Team (Slack)
+
+                C->>M: Fills out Lead Form
+                M->>S: Adds data to a new row
+                S->>A: "Hey, I have a new lead!"
+                A->>A: Checks data & prepares it
+                par Syncing
+                A->>A: Saves to Interakt CRM
+                and Notifying Team
+                A->>T: Sends 🔔 Alert to Slack
+                and Engaging Customer
+                A->>C: Sends 💬 WhatsApp Welcome Message
+                end
+                A->>S: Marks row as "Done"
+            </div>
+
+            <hr>
+
+            <h2 id="layman-roadmap">📋 Project Roadmap (Work Breakdown Structure)</h2>
+            <p>What we did to build this system.</p>
+
+            <div class="mermaid">
+                mindmap
+                root((Lead Automation))
+                Setup
+                Create Spreadsheet
+                Configure Slack Channel
+                Configure Interakt API
+                Automation
+                Real-time detection
+                Auto-formatting data
+                Instant WhatsApp Message
+                Instant Notifications
+                Reliability
+                Retry if internet fails
+                Error Logging
+                Daily Safety Checks
+                Monitoring
+                Success Dashboards
+                Error Alerts
+            </div>
+
+            <hr>
+
+            <h2 id="layman-benefits">🚀 Benefits</h2>
+            <ul>
+                <li><strong>Speed</strong>: Leads are delivered in seconds, not hours. They also receive an instant
+                    WhatsApp message.</li>
+                <li><strong>Accuracy</strong>: No manual data entry; no human errors.</li>
+                <li><strong>Reliability</strong>: If the system fails temporarily, it tries again automatically.</li>
+                <li><strong>Transparency</strong>: Anyone can check the Spreadsheet to see the status of any lead.</li>
+            </ul>
+
+
+            <div class="doc-divider"></div>
+
+            <!-- engineer_guide.md Content -->
+            <div class="doc-label">Engineer Guide</div>
+            <h1 id="engineer-architecture">Technical Architecture: Meta-to-Interakt Lead Pipeline</h1>
+
+            <p>This document provides a deep dive into the engineering design, data flow, and error-handling strategies
+                of the Meta Lead Ads integration.</p>
+
+            <h2>🏗️ System Architecture</h2>
+            <p>The system is built as a distributed event-driven pipeline utilizing Google Apps Script (GAS) as an
+                orchestrator to sync Meta Lead Ads with Interakt CRM, send WhatsApp templates, and alert Slack.</p>
+
+            <h3>High-Level Component Diagram</h3>
+            <div class="mermaid">
+                graph TD
+                subgraph "External Sources"
+                Meta[Meta Lead Ads Webhook]
+                end
+
+                subgraph "Data Layer (Google Workspace)"
+                SS[Google Spreadsheet]
+                Props[PropertiesService / Cache]
+                Logs[Master/Error Log Sheets]
+                end
+
+                subgraph "Logic Layer (Google Apps Script)"
+                Triggers[onChange / onTimeBased Triggers]
+                Proc[Processing Engine]
+                LP[Lead Processor]
+                API_G[Interakt CRM Wrapper]
+                WA_G[WhatsApp Wrapper]
+                Slack_G[Slack Wrapper]
+                end
+
+                subgraph "Service Layer"
+                I_CRM[Interakt CRM API]
+                I_WA[Interakt WhatsApp API]
+                S_API[Slack Webhook API]
+                end
+
+                Meta -- "HTTP POST" --> SS
+                Triggers -- "Fire Event" --> Proc
+                Proc -- "Scan Rows" --> LP
+                LP -- "Exponential Backoff" --> API_G
+                LP -- "Exponential Backoff" --> WA_G
+                LP -- "Exponential Backoff" --> Slack_G
+                API_G -- "REST POST" --> I_CRM
+                WA_G -- "REST POST" --> I_WA
+                Slack_G -- "Block Kit" --> S_API
+                LP -- "Audit Trail" --> Logs
+            </div>
+
+            <hr>
+
+            <h2 id="engineer-flow">🔄 Logic Flow &amp; Concurrency Control</h2>
+            <p>The system implements a locking mechanism to prevent race conditions during high-frequency lead
+                insertions.</p>
+
+            <h3>Execution Flowchart</h3>
+            <div class="mermaid">
+                flowchart LR
+                Start([Event Trigger]) --> Lock{Try ScriptLock}
+                Lock -- Fail --> Exit([Exit - Catch in Fallback])
+                Lock -- Success --> Init[Check Sheet Tracking]
+                Init --> Scan[Scan for New Rows]
+                Scan --> Loop{For Each Row}
+                Loop -- Row Found --> Valid{Is Row Empty?}
+                Valid -- No --> Exec[Execute LP._execute]
+                Exec --> Backoff{"Retry Logic (API, Slack, WA)"}
+                Backoff -- Success --> Update[Update Status Cols]
+                Backoff -- Max Retries --> DLQ[Push to Dead Letter Queue]
+                Update --> Next[Next Row]
+                DLQ --> Next
+                Next --> Loop
+                Loop -- Done --> Pointer[Advance lastRow Property]
+                Pointer --> Release[Release Lock]
+                Release --> End([End])
+            </div>
+
+            <hr>
+
+            <h2 id="engineer-sequence">🕒 Sequence Diagram: Lead Processing Lifecycle</h2>
+            <p>Detailed method interactions between internal GAS modules and external endpoints.</p>
+
+            <div class="mermaid">
+                sequenceDiagram
+                participant T as TriggerHandler
+                participant P as Processing
+                participant LP as LeadProcessor
+                participant A as CRM Module
+                participant W as WhatsApp Module
+                participant S as Slack Module
+                participant E as External APIs (Interakt/Slack)
+
+                T->>P: scanSheet(sheet)
+                P->>P: Calculate diff (currentLast - prevLast)
+                P->>LP: processRow(rowData)
+
+                activate LP
+                LP->>A: sendLead(payload)
+                A->>E: POST /v1/public/track/users/
+                E-->>A: 200 OK
+                A-->>LP: success
+
+                LP->>S: notify(lead)
+                S->>E: POST /services/T...
+                E-->>S: 200 OK
+                S-->>LP: success
+
+                LP->>W: sendWhatsAppMessage(lead)
+                W->>E: POST /v1/public/message/
+                E-->>W: 200 OK
+                W-->>LP: success
+
+                LP->>LP: logToSheet(MASTER_LOG)
+                deactivate LP
+
+                P->>P: setProperty(lastRow, currentLast)
+            </div>
+
+            <hr>
+
+            <h2 id="engineer-wbs">🛠️ Engineering Work Breakdown (WBS)</h2>
+            <p>Granular breakdown of the implementation phases.</p>
+
+            <div class="mermaid">
+                gantt
+                title Lead Pipeline Development
+                dateFormat YYYY-MM-DD
+                axisFormat %m-%d
+
+                section 1. Planning & Design
+                Requirements Gathering :p1, 2026-05-01, 2d
+                Architecture Design :p2, after p1, 2d
+                Data Mapping & Schema :p3, after p2, 1d
+
+                section 2. Core Infrastructure
+                Config & Secret Management :i1, 2026-05-06, 1d
+                Google Sheets Bootstrapping :i2, after i1, 1d
+                Logger & Audit Trail :i3, after i2, 1d
+
+                section 3. Processing Engine
+                Header-aware Row Scanning :e1, 2026-05-09, 2d
+                ScriptLock Concurrency :e2, after e1, 1d
+                Retry/Backoff Pattern :e3, after e2, 1d
+                Payload Formation :e4, after e3, 1d
+
+                section 4. Integrations
+                Interakt CRM Configuration :in1, 2026-05-10, 2d
+                WhatsApp Templates Setup :in2, 2026-05-12, 1d
+                WhatsApp API Logic :in3, after in2, 1d
+                Slack Block Kit App Setup :in4, 2026-05-14, 1d
+                Slack Notification Logic :in5, after in4, 1d
+
+                section 5. Reliability & Fallbacks
+                Dead Letter Queue (DLQ) :r1, 2026-05-15, 2d
+                Time-based Safety Net Daemon :r2, after r1, 1d
+                Alerting on Failures :r3, after r2, 1d
+
+                section 6. Testing & QA
+                Unit Testing (GAS) :t1, 2026-05-18, 2d
+                API Load Testing :t2, 2026-05-19, 2d
+                End-to-End System Test :t3, after t2, 2d
+                User Acceptance Testing :t4, after t3, 2d
+
+                section 7. Deployment
+                Production Deployment :d1, 2026-05-25, 1d
+                Monitoring Setup :d2, after d1, 1d
+                Documentation Handover :d3, after d1, 1d
+            </div>
+
+            <hr>
+
+            <h2 id="engineer-features">🛡️ Key Technical Features</h2>
+            <ol>
+                <li><strong>Exponential Backoff</strong>: Implementation in <code>LeadProcessor._execute</code> ensures
+                    transient network failures don't drop leads.</li>
+                <li><strong>Atomic Status Updates</strong>: Uses <code>setValues()</code> to write CRM, Slack, and
+                    WhatsApp statuses in a single IO operation, reducing Sheets API quota usage.</li>
+                <li><strong>Smart Pointer Management</strong>: <code>lastRow</code> is only advanced after a successful
+                    scan, ensuring a crash-proof "checkpoint" system.</li>
+                <li><strong>Data Resilience</strong>: The <code>DeadLetterQueue</code> (DLQ) persists failed rows in
+                    <code>PropertiesService</code> for periodic retry by the <code>handleTimeBased</code> daemon.
+                </li>
+                <li><strong>Extensible Message Templates</strong>: The <code>13_Message_Template.js</code> pattern makes
+                    it trivial to swap WhatsApp campaigns without touching execution logic.</li>
+            </ol>
+
+            <hr>
+
+            <h2 id="error-codes">🚨 Error Codes &amp; Troubleshooting Guide</h2>
+            <p>The system is designed to catch and log errors securely. If you see an error in the
+                <code>Error_Log</code> sheet or your API backend, reference this list to understand and resolve it.
+            </p>
+
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <thead>
+                        <tr
+                            style="background-color: var(--code-bg); border-bottom: 2px solid var(--border-color); text-align: left;">
+                            <th style="padding: 12px; border: 1px solid var(--border-color);">Component</th>
+                            <th style="padding: 12px; border: 1px solid var(--border-color);">Error Message / Log</th>
+                            <th style="padding: 12px; border: 1px solid var(--border-color);">Meaning &amp; Resolution
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Setup Errors -->
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <strong>Configuration</strong><br><code>10_Code.js</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>API_URL / SLACK_WEBHOOK is still a placeholder</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong>
+                                You haven't added your actual API URL or Slack Webhook URL in
+                                <code>1_Config.js</code>.<br><strong>Fix:</strong> Update the variables and re-run
+                                <code>setupTriggersAndInitialize()</code>.
+                            </td>
+                        </tr>
+
+                        <!-- Sheet structure errors -->
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Sheet
+                                    Scanning</strong><br><code>4_Processing.js</code></td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>No data columns found — sheet may only have status headers</code><br>or<br><code>Could not resolve status columns</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong>
+                                The script cannot find the standard headers or status columns (<code>API_Synced</code>,
+                                <code>Slack_Sent</code>, <code>WA_Sent</code>).<br><strong>Fix:</strong> Ensure your
+                                sheet has standard header columns in row 1. Do not manually delete the status columns
+                                generated by the script.
+                            </td>
+                        </tr>
+
+                        <!-- Execution Errors -->
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Lead
+                                    Processor</strong><br><code>5_LeadProcessor.js</code></td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>[Action] returned falsy on attempt [X]</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong> A
+                                temporary network failure when trying to send data to your CRM, WhatsApp or
+                                Slack.<br><strong>Fix:</strong> No manual action needed. The system's Exponential
+                                Backoff will automatically retry the action up to <code>MAX_RETRIES</code>.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Lead
+                                    Processor</strong><br><code>5_LeadProcessor.js</code></td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>All 3 attempts failed for [Action]</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong>
+                                The system failed to send the lead after maximum retries. It has been pushed to the Dead
+                                Letter Queue (DLQ).<br><strong>Fix:</strong> Check if your API or Slack is completely
+                                down. The time-based fallback trigger will try to re-process these leads automatically
+                                every 5 minutes.</td>
+                        </tr>
+
+                        <!-- Trigger errors -->
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Google
+                                    Triggers</strong><br><code>8_Trigger.js</code></td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>TriggerHandler.handle failed</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong> An
+                                unhandled exception occurred during the real-time execution of the
+                                script.<br><strong>Fix:</strong> Review the <code>Error_Log</code> sheet for the exact
+                                stack trace. If the lock was busy, the time-based daemon will pick it up later.</td>
+                        </tr>
+
+                        <!-- Interakt API Errors -->
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Interakt
+                                    API</strong><br><code>12_Whatsapp_API.js</code></td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);">
+                                <code>Failed for +91... | HTTP 400 | Template name does not exist</code>
+                            </td>
+                            <td style="padding: 12px; border: 1px solid var(--border-color);"><strong>Cause:</strong>
+                                The payload sent to Interakt does not match the expected schema (e.g., missing media
+                                URL, invalid quick replies, or typo in template name).<br><strong>Fix:</strong> Check
+                                the <code>Error_Log</code> for the parsed JSON reason, then update the rules in
+                                <code>13_Message_Template.js</code>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Load Mermaid -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            gantt: {
+                useMaxWidth: false,
+                useWidth: 1000
+            }
+        });
+    </script>
+
+</body>
+
+</html>

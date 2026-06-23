@@ -26,15 +26,15 @@ const AppLogger = {
    */
   logToSheet(sheetName, rowData) {
     try {
-      const ss    = SpreadsheetApp.getActiveSpreadsheet();
-      let sheet   = ss.getSheetByName(sheetName);
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let sheet = ss.getSheetByName(sheetName);
 
       if (!sheet) {
         sheet = ss.insertSheet(sheetName);
 
         const headers = sheetName === CONFIG.ERROR_LOG
           ? ["Timestamp", "Level", "Function", "Message", "Context", "Stack"]
-          : ["Timestamp", "Sheet", "Row", "API", "Slack", "Lead Data"];
+          : ["Timestamp", "Sheet", "Row", "API", "Slack", "WhatsApp", "Lead Data"]; // ← WhatsApp added
 
         sheet.appendRow(headers);
         const bg = sheetName === CONFIG.ERROR_LOG ? "#ea4335" : "#1a73e8";
@@ -43,13 +43,11 @@ const AppLogger = {
           .setFontColor("#ffffff")
           .setFontWeight("bold");
 
-        // Freeze header row
         sheet.setFrozenRows(1);
       }
 
       sheet.appendRow(rowData);
     } catch (logErr) {
-      // Absolute last resort — only Stackdriver available here
       console.error("AppLogger.logToSheet failed:", logErr.message);
     }
   }

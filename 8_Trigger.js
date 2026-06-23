@@ -44,15 +44,15 @@ const TriggerHandler = {
 
       // ── New row(s) added ──────────────────────────────────────────────────
       if (e.changeType === "INSERT_ROW") {
-        const ss          = SpreadsheetApp.getActiveSpreadsheet();
+        const ss = SpreadsheetApp.getActiveSpreadsheet();
         const activeSheet = ss.getActiveSheet();
-        const sheetId     = activeSheet.getSheetId();
-        const sheetName   = activeSheet.getName();
+        const sheetId = activeSheet.getSheetId();
+        const sheetName = activeSheet.getName();
 
         // Skip system/log sheets
         if (CONFIG.SKIP_SHEETS.includes(sheetName)) return;
 
-        const props   = PropertiesService.getScriptProperties();
+        const props = PropertiesService.getScriptProperties();
         const isKnown = props.getProperty(`lastRow_${sheetId}`) !== null;
 
         if (isKnown) {
